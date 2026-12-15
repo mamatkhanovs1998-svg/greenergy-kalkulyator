@@ -73,7 +73,10 @@ dt{color:var(--mute)}dd{margin:0;text-align:right;font-weight:600;padding-left:1
 .btn:disabled{opacity:.4;cursor:default}
 .ok{font-size:14px;color:var(--mute);min-height:20px;margin:8px 0 0;text-align:center}
 .wide{grid-column:1/-1}
-.scroll{overflow-x:auto}
+.tblw{max-width:1080px;margin:-36px auto 0;padding:0 max(16px,4vw) 56px}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+#grid{min-width:560px}
+@media(max-width:600px){table{font-size:13px}th,td{padding:8px 3px}.tblw .card{padding:18px 14px}}
 table{border-collapse:separate;border-spacing:3px;width:100%;font-size:15px;text-align:center}
 th,td{padding:9px 6px;border-radius:8px}
 th{color:var(--mute);font-weight:600}
@@ -149,12 +152,14 @@ footer a{color:var(--ink);text-decoration:none;font-weight:600}
 </div>
 <p class="ok" id="ok" role="status"></p>
 </section>
-<section class="card wide">
+</main>
+<div class="tblw">
+<section class="card">
 <h2 id="hg"></h2>
 <div class="scroll"><table id="grid"></table></div>
 <p class="f" id="fm"></p>
 </section>
-</main>
+</div>
 <div class="ov" id="ov" hidden role="dialog" aria-modal="true" aria-labelledby="ovh"><div class="ovb">
 <p id="ovh"></p>
 <img id="ovi" alt="">
