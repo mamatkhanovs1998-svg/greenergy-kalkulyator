@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rassrochka kalkulyatori</title>
+<meta name="claude:search" content="Greenergy rassrochka kalkulyatori menejerlar uchun, X kredit dasturi. Apple saytiga oʻxshash minimalistik oq dizayn, tepada Greenergy logotipi va UZ/RU tugmasi. Menejer modelni, boshlangʻich toʻlovni va muddatni tanlaydi, katta raqam bilan oylik toʻlov, foiz, ortiqcha toʻlov chiqadi. Menejer ismi, lavozimi va telefoni yoziladi, PDF yuklab olinadi, mijozga matn nusxalanadi. Pastda foiz jadvali va chinadrive.uz muallif yozuvi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f5f5f7,#000);--card:light-dark(#fff,#1c1c1e);--ink:light-dark(#1d1d1f,#f5f5f7);--mute:light-dark(#6e6e73,#a1a1a6);--line:light-dark(#d2d2d7,#38383a);--soft:light-dark(#f5f5f7,#2c2c2e);
+--green:light-dark(#0f8a36,#3ad36a);--gbg:light-dark(#e6f6ec,#0f2a19);--blue:light-dark(#0066cc,#2997ff);--warn:light-dark(#b3261e,#ff6961);
+--amber:light-dark(#fff4cc,#3a3212);--orange:light-dark(#ffe0c2,#41290f);--pink:light-dark(#fbd5d0,#45201c);
+--font:"Inter",-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.47 var(--font);letter-spacing:-.01em;overflow-x:clip;-webkit-font-smoothing:antialiased}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+.bar{max-width:1080px;margin:0 auto;padding:0 max(16px,4vw);height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{height:16px;width:auto;display:block}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .logo{filter:invert(1)}}
+:root[data-theme=dark] .logo{filter:invert(1)}
+.seg{display:flex;background:var(--soft);border-radius:10px;padding:3px}
+.seg button{border:0;background:none;color:var(--ink);font:600 14px var(--font);min-height:36px;min-width:52px;padding:0 12px;border-radius:8px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.hero{text-align:center;padding:56px max(16px,4vw) 28px}
+h1{font-size:clamp(36px,7vw,64px);line-height:1.05;letter-spacing:-.035em;margin:0;font-weight:700}
+.sub{color:var(--mute);margin:12px auto 0;font-size:clamp(17px,2.2vw,21px);max-width:640px;letter-spacing:-.015em}
+main{max-width:1080px;margin:0 auto;padding:0 max(16px,4vw) 56px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
+.col{display:grid;gap:20px}
+.card{background:var(--card);border-radius:22px;padding:24px}
+.res{position:sticky;top:76px}
+@media(max-width:860px){.res{position:static}}
+h2{font-size:13px;color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin:24px 0 10px}
+.card>h2:first-child,.card>div:first-child>h2:first-child{margin-top:0}
+select,input{width:100%;font:500 17px var(--font);color:var(--ink);background:var(--soft);border:1px solid transparent;border-radius:12px;min-height:50px;padding:0 14px;letter-spacing:-.01em}
+select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--mute) 50%),linear-gradient(135deg,var(--mute) 50%,transparent 50%);background-position:calc(100% - 20px) 22px,calc(100% - 14px) 22px;background-size:6px 6px;background-repeat:no-repeat;padding-right:40px}
+input::placeholder{color:var(--mute)}
+select:focus-visible,input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.price{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px;color:var(--mute);font-size:15px}
+.price b{color:var(--ink);font-size:21px;font-weight:600}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:8px}
+.chip{font:600 17px var(--font);min-height:54px;border-radius:12px;border:0;background:var(--soft);color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;padding:4px}
+.chip small{font-size:12px;font-weight:500;color:var(--mute)}
+.chip.z small{color:var(--green);font-weight:600}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--card)}
+.chip[aria-pressed=true] small{color:color-mix(in srgb,var(--card) 75%,transparent)}
+.row2,.row3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:10px}
+label{display:block;font-size:13px;color:var(--mute);margin:0 0 5px 2px}
+.hint{font-size:14px;color:var(--mute);margin:10px 0 0}
+.warn{color:var(--warn);font-weight:600}
+.lbl{font-size:15px;color:var(--mute);margin:0}
+.big{font-size:clamp(40px,7vw,56px);font-weight:700;letter-spacing:-.035em;line-height:1.05;margin:4px 0 10px}
+.big span{font-size:.42em;font-weight:600;color:var(--mute);letter-spacing:-.01em}
+.tag{display:inline-block;font-weight:600;font-size:14px;padding:5px 12px;border-radius:999px;background:var(--gbg);color:var(--green)}
+.tag.p{background:var(--soft);color:var(--ink)}
+dl{margin:22px 0 0;display:grid;grid-template-columns:minmax(0,1fr) auto;font-size:16px}
+dt,dd{padding:11px 0;border-top:1px solid var(--line)}
+dt{color:var(--mute)}dd{margin:0;text-align:right;font-weight:600;padding-left:12px}
+.ins{margin:18px 0 0;padding:14px 16px;border-radius:14px;background:var(--amber);font-size:15px;line-height:1.45}
+.mgr{margin:18px 0 0;padding:14px 16px;border-radius:14px;background:var(--soft);font-size:15px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.mgr .n{font-weight:600;font-size:16px}.mgr .r{color:var(--mute)}
+.mgr a{color:var(--blue);text-decoration:none;font-weight:600;white-space:nowrap}
+.mgr.empty{justify-content:flex-start}
+.mgr.empty button{background:none;border:0;padding:0;color:var(--blue);font:600 15px var(--font);cursor:pointer;text-align:left}
+.acts{display:grid;gap:10px;margin-top:20px}
+.btn{width:100%;min-height:50px;border-radius:999px;border:0;font:600 17px var(--font);cursor:pointer;letter-spacing:-.01em}
+.btn.pri{background:var(--blue);color:#fff}
+.btn.sec{background:var(--soft);color:var(--ink)}
+.btn:disabled{opacity:.4;cursor:default}
+.ok{font-size:14px;color:var(--mute);min-height:20px;margin:8px 0 0;text-align:center}
+.wide{grid-column:1/-1}
+.scroll{overflow-x:auto}
+table{border-collapse:separate;border-spacing:3px;width:100%;font-size:15px;text-align:center}
+th,td{padding:9px 6px;border-radius:8px}
+th{color:var(--mute);font-weight:600}
+td:first-child{font-weight:600;color:var(--mute)}
+.c0{background:var(--gbg);color:var(--green);font-weight:600}.c5{background:var(--amber)}.c10{background:var(--orange)}.c99{background:var(--pink)}
+td.sel{outline:2.5px solid var(--ink);outline-offset:-2.5px;font-weight:700}
+.f{font-size:15px;color:var(--mute);margin:14px 0 0}
+.ov{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.55);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:16px}
+.ov[hidden]{display:none}
+.ovb{background:var(--card);border-radius:22px;padding:16px;max-width:560px;width:100%;margin:auto 0}
+.ovb img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);-webkit-touch-callout:default;user-select:auto}
+.ovb p{font-size:15px;margin:12px 4px;color:var(--ink)}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:0 16px 40px}
+footer a{color:var(--ink);text-decoration:none;font-weight:600}
+</style>
+</head>
+<body>
+<nav><div class="bar">
+<img class="logo" src="logo.png" alt="Greenergy" width="202" height="16">
+<div class="seg" role="group" aria-label="Til / Язык"><button id="luz" aria-pressed="true">UZ</button><button id="lru" aria-pressed="false">RU</button></div>
+</div></nav>
+<div class="hero">
+<h1 id="t">Rassrochka kalkulyatori</h1>
+<p class="sub" id="st">X kredit dasturi · narxlar 14.12.2026 holatiga</p>
+</div>
+<main>
+<div class="col">
+<section class="card">
+<h2 id="hm">Model</h2>
+<select id="car" aria-labelledby="hm"></select>
+<div class="price"><span id="hp">Narxi</span><b id="pr"></b></div>
+<p class="hint" id="nc"></p>
+<h2 id="hd">Boshlangʻich toʻlov</h2>
+<div class="chips" id="dch"></div>
+<div class="row2">
+<div><label for="dp" id="ldp">Toʻlov, %</label><input id="dp" type="number" inputmode="decimal" min="25" max="100" step="1"></div>
+<div><label for="ds" id="lds">Toʻlov, soʻm</label><input id="ds" type="text" inputmode="numeric"></div>
+</div>
+<p class="hint" id="dh"></p>
+<h2 id="ht">Muddat, oy</h2>
+<div class="chips" id="tch"></div>
+<p class="hint" id="th"></p>
+</section>
+<section class="card" id="mcard">
+<h2 id="hmg">Menejer</h2>
+<div><label for="mn" id="lmn">Ism familiya</label><input id="mn" type="text" autocomplete="name" maxlength="60"></div>
+<div class="row2">
+<div><label for="mr" id="lmr">Lavozim</label><input id="mr" type="text" autocomplete="organization-title" maxlength="60"></div>
+<div><label for="mp" id="lmp">Telefon</label><input id="mp" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" placeholder="+998"></div>
+</div>
+<p class="hint" id="mh"></p>
+</section>
+</div>
+<section class="card res" aria-live="polite">
+<p class="lbl" id="hr">Oylik toʻlov</p>
+<div class="big" id="mo"></div>
+<span class="tag" id="rt"></span>
+<dl>
+<dt id="a1"></dt><dd id="v1"></dd>
+<dt id="a2"></dt><dd id="v2"></dd>
+<dt id="a3"></dt><dd id="v3"></dd>
+<dt id="a4"></dt><dd id="v4"></dd>
+<dt id="a5"></dt><dd id="v5"></dd>
+<dt id="a6"></dt><dd id="v6"></dd>
+<dt id="a7"></dt><dd id="v7"></dd>
+<dt id="a8"></dt><dd id="v8"></dd>
+</dl>
+<p class="ins"><b id="insh"></b> <span id="ins"></span></p>
+<div class="mgr" id="mgr"></div>
+<div class="acts">
+<button class="btn pri" id="pdf" hidden></button>
+<button class="btn sec" id="cp"></button>
+</div>
+<p class="ok" id="ok" role="status"></p>
+</section>
+<section class="card wide">
+<h2 id="hg"></h2>
+<div class="scroll"><table id="grid"></table></div>
+<p class="f" id="fm"></p>
+</section>
+</main>
+<div class="ov" id="ov" hidden role="dialog" aria-modal="true" aria-labelledby="ovh"><div class="ovb">
+<p id="ovh"></p>
+<img id="ovi" alt="">
+<button class="btn sec" id="ovc" style="margin-top:12px"></button>
+</div></div>
+<footer><span id="cr1">Kalkulyator</span> <a href="https://www.chinadrive.uz" target="_blank" rel="noopener">www.chinadrive.uz</a> <span id="cr2">tomonidan yaratildi</span> · by Sidiqjon Mamatxanov</footer>
+<script>
+{
+const cars=[["Arcfox S3",332900000],["Arcfox T1 Pro",298900000],["Arcfox T1 Max",315900000],["Arcfox T7 EV",520900000],["Arcfox T7 REEV",509900000],["Forthing V9",0],["Forthing S7 REEV",357800000],["Forthing S7 EV",372800000],["Forthing T5 EV",339800000],["Forthing TK7 EV",371800000],["Arcfox Kaola S Air 2025",276750000],["Arcfox Kaola S Pro 2025",289050000],["Forthing Friday EV",359900000]];
+const rows=[25,30,40,50,60,70];
+const terms=[6,12,18,20,24,30,36,48,60];
+const G=[[0,0,1.3,4.0,7.7,11.3,12.1,13.1,13.1],[0,0,0,2.4,6.4,10.3,11.2,12.1,12.1],[0,0,0,0,3.2,7.7,8.7,9.7,9.7],[0,0,0,0,0,3.9,5.2,6.2,6.2],[0,0,0,0,0,0,0,0.7,0.7],[0,0,0,0,0,0,0,0,0]];
+const CREDIT="www.chinadrive.uz · by Sidiqjon Mamatxanov";
+const L={
+uz:{t:"Rassrochka kalkulyatori",st:"X kredit dasturi · narxlar 14.12.2026 holatiga",hm:"Model",hp:"Narxi",nc:"Forthing M5, M5 Plus, Rox 01, ZNA Z9 dasturga kirmaydi: faqat naqd, standart kredit yoki perechisleniye.",hd:"Boshlangʻich toʻlov",ldp:"Toʻlov, %",lds:"Toʻlov, soʻm",ht:"Muddat, oy",th:"Har bir muddat ostida tanlangan toʻlov uchun yillik foiz. Yashil rang foizsiz degani.",hr:"Oylik toʻlov",insh:"Sugʻurta.",ins:"Bankning majburiy sugʻurtasi hisobga kirmagan: bank uni har bir mijoz uchun alohida hisoblaydi.",a1:"Narxi",a2:"Boshlangʻich toʻlov",a3:"Qolgan summa",a4:"Muddat",a5:"Yillik foiz",a6:"Rassrochka boʻyicha jami toʻlov",a7:"Ortiqcha toʻlov",a8:"Mashina uchun jami",cp:"Mijoz uchun matnni nusxalash",pdf:"PDF yuklab olish",img:"Hisobni rasm qilib olish",imgh:"Rasm ustida barmogʻingizni bosib turing va «Saqlash» yoki «Ulashish»ni tanlang. Kompyuterda sichqonchaning oʻng tugmasi bilan saqlang.",close:"Yopish",hg:"Foiz jadvali (yillik) · X kredit dasturi",
+hmg:"Menejer",lmn:"Ism familiya",lmr:"Lavozim",lmp:"Telefon",mrph:"Savdo menejeri",mnph:"Masalan, Aziz Karimov",mh:"Bir marta yozing: shu qurilmada saqlanadi va hisob, PDF hamda mijozga matnda chiqadi.",madd:"Menejer ismi va telefonini qoʻshing",
+cr1:"Kalkulyator",cr2:"tomonidan yaratildi",credit:"Kalkulyator "+"www.chinadrive.uz tomonidan yaratildi · by Sidiqjon Mamatxanov",
+sum:"soʻm",mon:"oy",nop:"narx chiqmadi",z:"Foizsiz",p:"Foiz",yr:"yillik",min:"Eng kam boshlangʻich toʻlov 25%.",row:r=>`Foiz ${r}% qatori boʻyicha olinadi (toʻlovdan oshmaydigan eng yaqin qator).`,full:"100% bu toʻliq toʻlov, rassrochka kerak emas.",copied:"Nusxalandi. Mijoz bilan chatga qoʻying.",nocopy:"Nusxalab boʻlmadi, matnni qoʻlda belgilang.",
+making:"PDF tayyorlanmoqda…",saved:"PDF saqlandi.",declined:"Saqlash bekor qilindi.",busy:"Biroz kuting va yana bosing.",pdferr:"PDF saqlab boʻlmadi. Sahifani Chrome yoki Safari brauzerida oching.",
+doc:"Rassrochka hisob-kitobi",date:"Sana",mgrT:"Menejer",
+fm:"Qanday hisoblanadi: qolgan summa = narx − boshlangʻich toʻlov. Oylik foiz i = yillik foiz ÷ 12. Foiz 0% boʻlsa, toʻlov = qolgan summa ÷ muddat. Aks holda toʻlov = qolgan summa × i ÷ (1 − (1 + i)^(−muddat)), yaʼni teng (annuitet) toʻlovlar. Ortiqcha toʻlov = toʻlov × muddat − qolgan summa.",
+msg:(c,p,d,dp,r,n,rt,m,tot,ov)=>`${c}\nNarxi: ${p} soʻm\nBoshlangʻich toʻlov ${dp}%: ${d} soʻm\nQolgan summa: ${r} soʻm\nMuddat: ${n} oy, foiz ${rt}\nOylik toʻlov: ${m} soʻm\nOrtiqcha toʻlov: ${ov} soʻm\nBankning majburiy sugʻurtasi hisobga kirmagan: bank uni har bir mijoz uchun alohida hisoblaydi.`},
+ru:{t:"Калькулятор рассрочки",st:"Программа кредитования X · цены на 14.12.2026",hm:"Модель",hp:"Цена",nc:"Forthing M5, M5 Plus, Rox 01, ZNA Z9 не идут по программе: только наличные, стандартный кредит или перечисление.",hd:"Первый взнос",ldp:"Взнос, %",lds:"Взнос, сум",ht:"Срок, месяцев",th:"Под каждым сроком годовая ставка для выбранного взноса. Зелёным отмечены сроки без процентов.",hr:"Ежемесячный платёж",insh:"Страховка.",ins:"Обязательная страховка банка в расчёт не входит: банк рассчитывает её для каждого клиента индивидуально.",a1:"Цена",a2:"Первый взнос",a3:"Остаток",a4:"Срок",a5:"Годовая ставка",a6:"Итого платежей по рассрочке",a7:"Переплата",a8:"Всего за машину",cp:"Скопировать текст для клиента",pdf:"Скачать PDF",img:"Сохранить расчёт картинкой",imgh:"Нажмите и удерживайте картинку, затем выберите «Сохранить» или «Поделиться». На компьютере сохраните правой кнопкой мыши.",close:"Закрыть",hg:"Таблица ставок (годовых) · Программа кредитования X",
+hmg:"Менеджер",lmn:"Имя и фамилия",lmr:"Должность",lmp:"Телефон",mrph:"Менеджер по продажам",mnph:"Например, Азиз Каримов",mh:"Заполните один раз: данные хранятся на этом устройстве и попадают в расчёт, PDF и текст для клиента.",madd:"Добавьте имя и телефон менеджера",
+cr1:"Калькулятор создан",cr2:"",credit:"Калькулятор создан "+CREDIT,
+sum:"сум",mon:"мес.",nop:"цены пока нет",z:"Без процентов",p:"Ставка",yr:"годовых",min:"Минимальный взнос 25%.",row:r=>`Ставка берётся по строке ${r}% (ближайшая строка не выше взноса).`,full:"Взнос 100% означает полную оплату, рассрочка не нужна.",copied:"Скопировано. Вставьте в чат с клиентом.",nocopy:"Не удалось скопировать, выделите текст вручную.",
+making:"Готовлю PDF…",saved:"PDF сохранён.",declined:"Сохранение отменено.",busy:"Подождите немного и нажмите ещё раз.",pdferr:"Не удалось сохранить PDF. Откройте страницу в Chrome или Safari.",
+doc:"Расчёт рассрочки",date:"Дата",mgrT:"Менеджер",
+fm:"Как считается: остаток = цена − первый взнос. Месячная ставка i = годовая ставка ÷ 12. Если ставка 0%, платёж = остаток ÷ срок. Иначе платёж = остаток × i ÷ (1 − (1 + i)^(−срок)), то есть равные (аннуитетные) платежи. Переплата = платёж × срок − остаток.",
+msg:(c,p,d,dp,r,n,rt,m,tot,ov)=>`${c}\nЦена: ${p} сум\nПервый взнос ${dp}%: ${d} сум\nОстаток: ${r} сум\nСрок: ${n} мес., ставка ${rt}\nЕжемесячно: ${m} сум\nПереплата: ${ov} сум\nОбязательная страховка банка в расчёт не входит: банк рассчитывает её для каждого клиента индивидуально.`}};
+const $=id=>document.getElementById(id);
+const fmt=n=>Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g," ");
+const pct=v=>(v===0?"0":v.toFixed(1).replace(".",","))+"%";
+const cls=v=>v===0?"c0":v<5?"c5":v<=10?"c10":"c99";
+const today=()=>{const d=new Date();return String(d.getDate()).padStart(2,"0")+"."+String(d.getMonth()+1).padStart(2,"0")+"."+d.getFullYear()};
+let S={lang:"uz",car:7,dp:30,term:18};
+let M={name:"",role:"",phone:""};
+try{Object.assign(S,JSON.parse(localStorage.getItem("gx-calc-v2")||"{}"))}catch(e){}
+try{Object.assign(M,JSON.parse(localStorage.getItem("gx-manager")||"{}"))}catch(e){}
+const save=()=>{try{const {lang,car,dp,term}=S;localStorage.setItem("gx-calc-v2",JSON.stringify({lang,car,dp,term}))}catch(e){}};
+const saveM=()=>{try{localStorage.setItem("gx-manager",JSON.stringify(M))}catch(e){}};
+const rowIdx=dp=>{let k=-1;rows.forEach((r,i)=>{if(dp>=r)k=i});return k};
+const pay=(rem,rate,n)=>{if(rate===0)return rem/n;const i=rate/100/12;return rem*i/(1-(1+i)**-n)};
+let R=null;let D=null;
+function texts(){const T=L[S.lang];document.documentElement.lang=S.lang;document.title=T.t;
+for(const k of ["t","st","hm","hp","nc","hd","ldp","lds","ht","th","hr","a1","a2","a3","a4","a5","a6","a7","a8","cp","hg","fm","insh","ins","hmg","lmn","lmr","lmp","mh","cr1","cr2"])$(k).textContent=T[k];
+$("cr2").hidden=!T.cr2;$("pdf").textContent=(D||STANDALONE)?T.pdf:T.img;$("ovc").textContent=T.close;$("ovh").textContent=T.imgh;$("mr").placeholder=T.mrph;$("mn").placeholder=T.mnph;
+$("luz").setAttribute("aria-pressed",S.lang==="uz");$("lru").setAttribute("aria-pressed",S.lang==="ru");
+$("car").innerHTML=cars.map((c,i)=>`<option value="${i}"${c[1]?"":" disabled"}>${c[0]}${c[1]?"":" · "+T.nop}</option>`).join("");$("car").value=S.car;
+$("mn").value=M.name;$("mr").value=M.role;$("mp").value=M.phone;$("ok").textContent=""}
+function mgrBox(){const T=L[S.lang],b=$("mgr");b.textContent="";
+if(!M.name&&!M.phone){b.className="mgr empty";const x=document.createElement("button");x.textContent=T.madd;x.onclick=()=>{$("mcard").scrollIntoView({behavior:"smooth",block:"center"});$("mn").focus({preventScroll:true})};b.append(x);return}
+b.className="mgr";const l=document.createElement("div");const n=document.createElement("div");n.className="n";n.textContent=M.name||"—";const r=document.createElement("div");r.className="r";r.textContent=M.role||T.mrph;l.append(n,r);b.append(l);
+if(M.phone){const a=document.createElement("a");a.href="tel:"+M.phone.replace(/[^\d+]/g,"");a.textContent=M.phone;b.append(a)}}
+function mgrText(){const T=L[S.lang];if(!M.name&&!M.phone)return"";return"\n\n"+[M.name,M.role||T.mrph,M.phone].filter(Boolean).join("\n")}
+function render(){const T=L[S.lang];const price=cars[S.car][1];$("pr").textContent=fmt(price)+" "+T.sum;
+const k=rowIdx(S.dp);
+$("dch").innerHTML=rows.map(r=>`<button class="chip" data-d="${r}" aria-pressed="${S.dp===r}">${r}%</button>`).join("");
+$("tch").innerHTML=terms.map((t,j)=>{const v=k<0?null:G[k][j];return `<button class="chip${v===0?" z":""}" data-t="${t}" aria-pressed="${S.term===t}">${t}<small>${v===null?"—":pct(v)}</small></button>`}).join("");
+if(document.activeElement!==$("dp"))$("dp").value=+S.dp.toFixed(2);
+const dsum=price*S.dp/100;if(document.activeElement!==$("ds"))$("ds").value=fmt(dsum);
+let h="",ok=true;if(S.dp<25){h=`<span class="warn">${T.min}</span>`;ok=false}else if(S.dp>=100){h=T.full;ok=false}else if(!rows.includes(S.dp))h=T.row(rows[k]);$("dh").innerHTML=h;
+$("grid").innerHTML=`<tr><th>%</th>${terms.map(t=>`<th>${t}</th>`).join("")}</tr>`+G.map((g,i)=>`<tr><td>${rows[i]}%</td>${g.map((v,j)=>`<td class="${cls(v)}${i===k&&terms[j]===S.term?" sel":""}">${pct(v)}</td>`).join("")}</tr>`).join("");
+mgrBox();
+const out=["v1","v2","v3","v4","v5","v6","v7","v8"];
+if(!ok){R=null;$("mo").textContent="—";out.forEach(o=>$(o).textContent="—");$("rt").textContent="";$("rt").hidden=true;$("cp").disabled=true;$("pdf").disabled=true;save();return}
+$("cp").disabled=false;$("pdf").disabled=false;$("rt").hidden=false;
+const j=terms.indexOf(S.term),rate=G[k][j],rem=price-dsum,m=pay(rem,rate,S.term),tot=m*S.term,ov=tot-rem;
+$("mo").textContent=fmt(m)+" ";const u=document.createElement("span");u.textContent=T.sum;$("mo").append(u);
+$("rt").textContent=rate===0?T.z+" · 0%":`${T.p} ${pct(rate)} ${T.yr}`;$("rt").className="tag"+(rate===0?"":" p");
+const vals=[fmt(price),`${fmt(dsum)} (${+S.dp.toFixed(2)}%)`,fmt(rem),`${S.term} ${T.mon}`,pct(rate),fmt(tot),fmt(ov),fmt(dsum+tot)];
+out.forEach((o,i)=>$(o).textContent=vals[i]);
+R={car:cars[S.car][0],price,dsum,dp:+S.dp.toFixed(2),rem,term:S.term,rate,m,tot,ov,vals,tag:$("rt").textContent};
+S.msg=T.msg(R.car,fmt(price),fmt(dsum),R.dp,fmt(rem),S.term,pct(rate),fmt(m),fmt(tot),fmt(ov))+mgrText()+"\n\nGreenergy Namangan";save()}
+/* ---------- PDF ---------- */
+const logoImg=new Image();logoImg.src="logo.png";
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function wrap(c,text,x,y,maxW,lh){const words=text.split(" ");let line="";for(const w of words){const t=line?line+" "+w:w;if(c.measureText(t).width>maxW&&line){c.fillText(line,x,y);y+=lh;line=w}else line=t}if(line){c.fillText(line,x,y);y+=lh}return y}
+function drawSheet(){const T=L[S.lang];const W=1240,H=1754,P=100;const cv=document.createElement("canvas");cv.width=W;cv.height=H;const c=cv.getContext("2d");
+const F=(w,s)=>`${w} ${s}px Inter, -apple-system, "Segoe UI", Roboto, Arial, sans-serif`;
+const ink="#1d1d1f",mute="#6e6e73",line="#d2d2d7";
+c.fillStyle="#fff";c.fillRect(0,0,W,H);c.textBaseline="alphabetic";
+if(logoImg.complete&&logoImg.naturalWidth){c.drawImage(logoImg,P,P,400,400*81/1020)}else{c.fillStyle=ink;c.font=F(800,36);c.fillText("GREENERGY",P,P+32)}
+c.font=F(500,26);c.fillStyle=mute;c.textAlign="right";c.fillText(`${T.date}: ${today()}`,W-P,P+30);c.textAlign="left";
+let y=P+150;c.fillStyle=ink;c.font=F(700,64);c.fillText(T.doc,P,y);
+y+=70;c.font=F(600,40);c.fillText(R.car,P,y);
+y+=48;c.font=F(400,30);c.fillStyle=mute;c.fillText(`${T.hp}: ${fmt(R.price)} ${T.sum}`,P,y);
+y+=50;c.fillStyle="#f5f5f7";rr(c,P,y,W-2*P,250,28);c.fill();
+c.fillStyle=mute;c.font=F(500,30);c.fillText(T.hr,P+44,y+72);
+c.fillStyle=ink;c.font=F(700,96);const mt=fmt(R.m);c.fillText(mt,P+44,y+172);const mw=c.measureText(mt).width;c.font=F(600,40);c.fillStyle=mute;c.fillText(" "+T.sum,P+44+mw,y+172);
+c.font=F(600,28);const tg=R.tag;const tw=c.measureText(tg).width+40;c.fillStyle=R.rate===0?"#e6f6ec":"#e8e8ed";rr(c,P+44,y+192,tw,44,22);c.fill();c.fillStyle=R.rate===0?"#0f8a36":ink;c.fillText(tg,P+64,y+223);
+y+=310;const labs=["a1","a2","a3","a4","a5","a6","a7","a8"];const su=" "+T.sum;const pv=[fmt(R.price)+su,`${fmt(R.dsum)}${su} (${R.dp}%)`,fmt(R.rem)+su,R.vals[3],R.vals[4],fmt(R.tot)+su,fmt(R.ov)+su,fmt(R.dsum+R.tot)+su];
+labs.forEach((k,i)=>{c.strokeStyle=line;c.lineWidth=2;c.beginPath();c.moveTo(P,y-44);c.lineTo(W-P,y-44);c.stroke();c.font=F(400,30);c.fillStyle=mute;c.fillText(T[k],P,y);c.font=F(600,30);c.fillStyle=ink;c.textAlign="right";c.fillText(pv[i],W-P,y);c.textAlign="left";y+=66});
+y-=20;c.fillStyle="#fff4cc";c.font=F(400,27);const insT=T.insh+" "+T.ins;
+const tmp=document.createElement("canvas").getContext("2d");tmp.font=F(400,27);let lines=1,ln="";for(const w of insT.split(" ")){const t=ln?ln+" "+w:w;if(tmp.measureText(t).width>W-2*P-64&&ln){lines++;ln=w}else ln=t}
+const ih=40+lines*38;rr(c,P,y,W-2*P,ih,22);c.fill();c.fillStyle=ink;wrap(c,insT,P+32,y+48,W-2*P-64,38);y+=ih+70;
+if(M.name||M.phone){c.fillStyle=mute;c.font=F(600,22);c.fillText(T.mgrT.toUpperCase(),P,y);y+=48;c.fillStyle=ink;c.font=F(700,38);c.fillText(M.name||"—",P,y);y+=44;c.font=F(400,28);c.fillStyle=mute;c.fillText(M.role||T.mrph,P,y);if(M.phone){y+=48;c.fillStyle=ink;c.font=F(600,32);c.fillText(M.phone,P,y)}}
+c.strokeStyle=line;c.beginPath();c.moveTo(P,H-P-40);c.lineTo(W-P,H-P-40);c.stroke();
+c.font=F(500,22);c.fillStyle=mute;c.fillText("Greenergy Namangan · "+T.st,P,H-P);c.fillText(T.credit,P,H-P+34);
+return cv}
+function pdfFromJpeg(jpg,pw,ph){const enc=new TextEncoder();const parts=[];let len=0;const offs=[];
+const push=x=>{const b=typeof x==="string"?enc.encode(x):x;parts.push(b);len+=b.length};
+push("%PDF-1.4\n%\xE2\xE3\xCF\xD3\n");
+const W=595.28,H=841.89;const content=`q ${W} 0 0 ${H} 0 0 cm /Im0 Do Q`;
+const obj=(n,s)=>{offs[n]=len;push(`${n} 0 obj\n${s}\nendobj\n`)};
+obj(1,"<< /Type /Catalog /Pages 2 0 R >>");
+obj(2,"<< /Type /Pages /Kids [3 0 R] /Count 1 >>");
+obj(3,`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>`);
+offs[4]=len;push(`4 0 obj\n<< /Type /XObject /Subtype /Image /Width ${pw} /Height ${ph} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpg.length} >>\nstream\n`);push(jpg);push("\nendstream\nendobj\n");
+obj(5,`<< /Length ${content.length} >>\nstream\n${content}\nendstream`);
+const xref=len;let x="xref\n0 6\n0000000000 65535 f \n";for(let i=1;i<=5;i++)x+=String(offs[i]).padStart(10,"0")+" 00000 n \n";
+push(x+`trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`);
+const out=new Uint8Array(len);let o=0;for(const p of parts){out.set(p,o);o+=p.length}return out}
+const STANDALONE=!(window.claude&&typeof window.claude.use==="function");
+$("pdf").hidden=false;
+if(!STANDALONE)(async()=>{try{const d=await window.claude.use("downloads");if(d){D=d;$("pdf").textContent=L[S.lang].pdf}}catch(e){}})();
+function fileSave(name,bytes){const b=new Blob([bytes],{type:"application/pdf"});const u=URL.createObjectURL(b);const a=document.createElement("a");a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}
+let imgUrl=null;
+function showImage(cv){const im=$("ovi");if(imgUrl){URL.revokeObjectURL(imgUrl);imgUrl=null}
+const data=cv.toDataURL("image/jpeg",0.92);
+cv.toBlob(b=>{if(b){try{imgUrl=URL.createObjectURL(b);im.onerror=()=>{im.onerror=null;im.src=data};im.src=imgUrl;return}catch(e){}}im.src=data},"image/jpeg",0.92);
+im.alt=R.car;$("ov").hidden=false;$("ovc").focus()}
+$("ovc").addEventListener("click",()=>{$("ov").hidden=true;$("pdf").focus()});
+$("ov").addEventListener("click",e=>{if(e.target===$("ov"))$("ov").hidden=true});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("ov").hidden=true});
+$("pdf").addEventListener("click",async()=>{const T=L[S.lang];if(!R)return;$("ok").textContent=T.making;
+try{if(document.fonts&&document.fonts.ready)await document.fonts.ready;
+const cv=drawSheet();
+if(!D&&!STANDALONE){showImage(cv);$("ok").textContent="";return}
+const blob=await new Promise(r=>cv.toBlob(r,"image/jpeg",0.93));const jpg=new Uint8Array(await blob.arrayBuffer());
+const pdf=pdfFromJpeg(jpg,cv.width,cv.height);
+const name=`Greenergy_${R.car.replace(/\s+/g,"_")}_${String(R.dp).replace(".",",")}-${R.term}${S.lang==="ru"?"mes":"oy"}.pdf`;
+if(D)await D.save({filename:name,data:pdf});else fileSave(name,pdf);$("ok").textContent=T.saved}
+catch(e){const c=e&&e.code;$("ok").textContent=c==="declined"?T.declined:c==="rate_limited"?T.busy:T.pdferr}});
+/* ---------- events ---------- */
+$("car").addEventListener("change",e=>{S.car=+e.target.value;render()});
+$("dch").addEventListener("click",e=>{const b=e.target.closest("[data-d]");if(b){S.dp=+b.dataset.d;render()}});
+$("tch").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(b){S.term=+b.dataset.t;render()}});
+$("dp").addEventListener("input",e=>{const v=parseFloat(e.target.value);if(!isNaN(v)){S.dp=v;render()}});
+$("ds").addEventListener("input",e=>{const v=parseFloat(e.target.value.replace(/\D/g,""));const p=cars[S.car][1];if(!isNaN(v)&&p){S.dp=Math.round(v/p*10000)/100;render()}});
+$("ds").addEventListener("blur",()=>render());$("dp").addEventListener("blur",()=>render());
+for(const [id,key] of [["mn","name"],["mr","role"],["mp","phone"]])$(id).addEventListener("input",e=>{M[key]=e.target.value.trim();saveM();render()});
+$("luz").addEventListener("click",()=>{S.lang="uz";texts();render()});
+$("lru").addEventListener("click",()=>{S.lang="ru";texts();render()});
+$("cp").addEventListener("click",()=>{const T=L[S.lang];if(!S.msg)return;navigator.clipboard.writeText(S.msg).then(()=>{$("ok").textContent=T.copied},()=>{$("ok").textContent=T.nocopy})});
+if(!cars[S.car]||!cars[S.car][1])S.car=7;if(!terms.includes(S.term))S.term=18;if(!L[S.lang])S.lang="uz";
+texts();render();
+}
+</script>
+</body>
+</html>
